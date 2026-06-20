@@ -3,22 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maetrinis Store</title>
+    <title>Maestrinis Store | Confeitaria Gourmet</title>
     <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
         <div class="logo">
-            <h1>Maetrinis Store</h1>
+            <h1>Maestrinis <span>Store</span></h1>
         </div>
-        <div class="search-bar">
-            <input type="text" placeholder="Buscar produtos...">
+        <form class="search-bar" onsubmit="event.preventDefault();">
+            <input type="text" id="search-input" placeholder="Buscar doces, bolos...">
             <button type="submit">Buscar</button>
-        </div>
+        </form>
         <div class="cart-link">
-            <a href="#">Carrinho</a>
-        </div>
+    <button id="btn-abrir-carrinho" style="background: none; border: none; cursor: pointer; font-family: 'Poppins', sans-serif; font-size: 1rem; color: #4e342e;">
+        🛒 Carrinho (<span id="cart-count">0</span>)
+    </button>
+</div>
     </header>
+
     <nav>
         <ul>
             <li><a href="#">Lançamentos</a></li>
@@ -26,36 +30,80 @@
             <li><a href="#">Contato</a></li>
         </ul>
     </nav>
+
     <main>
         <h2>Nossos Produtos</h2>
         <section class="product-grid">
-            <article class="product-card">
-                <img src="https://tse2.mm.bing.net/th/id/OIP.NIXZ3zU_yBTBGc82JF9O5AHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"  width= "200" height="200" alt="Bolo Goumert Chocolate">
-                <h3>Bolo Chocolatudo 1</h3>
-                <p>R$ 99,99</p>
-                <button>Comprar</button>
+            
+            <article class="product-card" data-id="1">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" alt="Bolo Gourmet de Chocolate">
+                </div>
+                <h3>Bolo Gourmet de Chocolate</h3>
+                <p class="price">R$ 99,99</p>
+                <button class="btn-buy">Comprar</button>
             </article>
-            <article class="product-card">
-                <img src="https://i.pinimg.com/1200x/01/6a/16/016a16f7604fc8a36232287e5d4ee625.jpg"  width= "200" height="200" alt="Bolo Vintage">
-                <h3>Bolo Vintage 2</h3>
-                <p>R$ 149,99</p>
-                <button>Comprar</button>
+
+            <article class="product-card" data-id="2">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=500" alt="Torta de Morango Especial">
+                </div>
+                <h3>Torta de Morango Especial</h3>
+                <p class="price">R$ 79,99</p>
+                <button class="btn-buy">Comprar</button>
             </article>
-            <article class="product-card">
-                <img src="https://i.pinimg.com/736x/dc/31/4c/dc314cb7f151807cfd6470065cd53ab0.jpg" width= "200" height="200" alt="Bolo Vintage"width= "200" height="200" alt="Bolo Tiramisu">
-                <h3>Bolo Tiramisu 3</h3>
-                <p>R$ 79,99</p>
-                <button>Comprar</button>
+
+            <article class="product-card" data-id="3">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=500" alt="Cento de Doces Finos">
+                </div>
+                <h3>Cento de Doces Finos</h3>
+                <p class="price">R$ 149,99</p>
+                <button class="btn-buy">Comprar</button>
             </article>
+
         </section>
     </main>
+
     <footer>
-        <p>&copy; 2023 Maetrinis Store. Todos os direitos reservados.</p>
+        <p>&copy; 2026 Maestrinis Store. Todos os direitos reservados.</p>
         <div class="social-links">
-            <a href="#">Facebook</a>
             <a href="#">Instagram</a>
-            <a href="#">Twitter</a>
+            <a href="#">Facebook</a>
+            <a href="#">WhatsApp</a>
         </div>
     </footer>
+
+    <div id="modal-carrinho" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+    <div style="background: white; padding: 2rem; border-radius: 8px; width: 90%; max-width: 500px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); font-family: 'Poppins', sans-serif;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 2px solid #f5eefb; padding-bottom: 0.5rem;">
+            <h3 style="color: #4e342e; margin: 0;">Seu Carrinho de Doces</h3>
+            <button id="btn-fechar-carrinho" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #888;">&times;</button>
+        </div>
+
+        <div id="itens-carrinho" style="max-height: 200px; overflow-y: auto; margin-bottom: 1.5rem;">
+            <p style="text-align: center; color: #888;">Seu carrinho está vazio.</p>
+        </div>
+
+        <div style="border-top: 1px solid #eee; padding-top: 1rem; margin-bottom: 1.5rem; font-weight: 600; font-size: 1.1rem; display: flex; justify-content: space-between;">
+            <span>Total do Pedido:</span>
+            <span id="valor-total-carrinho" style="color: #6d4c41;">R$ 0,00</span>
+        </div>
+
+        <div id="secao-pagamento" style="background: #fdfaf6; padding: 1rem; border-radius: 6px; border: 1px solid #f5eefb; margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #4e342e;">Forma de Pagamento:</label>
+            <select id="metodo-pagamento" style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc; outline: none;">
+                <option value="pix">⚡ PIX (Aprovação Instantânea)</option>
+                <option value="cartao">💳 Cartão de Crédito</option>
+            </select>
+        </div>
+
+        <button id="btn-finalizar-compra" style="width: 100%; background: #6d4c41; color: white; border: none; padding: 1rem; border-radius: 6px; font-size: 1rem; font-weight: 500; cursor: pointer; transition: 0.2s;">
+            Finalizar e Pagar
+        </button>
+    </div>
+</div>
+
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>

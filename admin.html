@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin | Controle de Estoque Interno</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .admin-container { padding: 2rem 5%; max-width: 1000px; margin: 0 auto; }
+        .admin-title { margin-bottom: 2rem; color: #4e342e; display: flex; justify-content: space-between; align-items: center; }
+        .stock-table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .stock-table th, .stock-table td { padding: 1rem 1.5rem; text-align: left; border-bottom: 1px solid #f5eefb; }
+        .stock-table th { background-color: #6d4c41; color: white; font-weight: 500; }
+        .badge { padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 500; display: inline-block; }
+        .status-ok { background-color: #e8f5e9; color: #2e7d32; }
+        .status-low { background-color: #fff3e0; color: #ef6c00; font-weight: bold; animation: pulse 2s infinite; }
+        .status-empty { background-color: #ffebee; color: #c62828; font-weight: bold; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Maestrinis <span>Admin</span></h1>
+        </div>
+        <div class="cart-link">
+            <a href="index.html">← Voltar para a Loja</a>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <div class="admin-title">
+            <h2>Painel de Controle de Estoque</h2>
+            <p>Status monitorado em tempo real pelo Firebase</p>
+        </div>
+
+        <table class="stock-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Produto</th>
+                    <th>Qtd. Atual</th>
+                    <th>Status de Reposição</th>
+                </tr>
+            </thead>
+            <tbody id="tabela-estoque">
+                <tr>
+                    <td colspan="4" style="text-align: center; color: #888;">Carregando dados do servidor...</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Maestrinis Store - Painel Interno de Gestão.</p>
+    </footer>
+
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>

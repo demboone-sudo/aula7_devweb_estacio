@@ -85,14 +85,12 @@ Desenvolvido por Débora Maestrini como projeto de aplicação prática em arqui
 ---
 
 ### 👁️ Como ver a prévia no VS Code?
-
-Link do Projeto:
-https://demboone-sudo.github.io/maestrinis-store-ecosystem/
-https://demboone-sudo.github.io/maestrinis-store-ecosystem/admin.html
-
 Se você quiser ver como o texto vai ficar formatado antes mesmo de enviar para o GitHub, o VS Code tem um visualizador embutido:
-
 - Com o arquivo `README.md` aberto, aperte a combinação de teclas **`Ctrl + Shift + V`**.
 - Uma aba lateral vai se abrir mostrando o design final com os títulos grandes, as listas organizadas e o desenho da estrutura de pastas!
+
+### - Link do Projeto:
+https://demboone-sudo.github.io/maestrinis-store-ecosystem/
+https://demboone-sudo.github.io/maestrinis-store-ecosystem/admin.html
 
 Depois que salvar, o próximo passo é abrir o terminal e fazer o commit para subir essa doc
